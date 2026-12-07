@@ -28,7 +28,7 @@
     box-sizing: border-box;
     padding: clamp(20px, 4vh, 40px) 1.5rem 0;
     text-align: center;
-    font-size: clamp(0.74rem, 1.5vw, 0.88rem);
+    font-size: clamp(0.865rem, 1.6vw, 1.005rem);
     color: #444444;
   }
 
@@ -38,7 +38,8 @@
   }
 
   .top-nav a:hover{
-    text-decoration: underline;
+    color: #999999;
+    text-decoration: none;
   }
 
   /* --- Gallery --- */
@@ -104,7 +105,7 @@
     display: flex;
     justify-content: space-between;
     gap: 0.6em;
-    font-size: clamp(0.68rem, 1.2vw, 0.8rem);
+    font-size: clamp(0.805rem, 1.3vw, 0.925rem);
     font-weight: 400;
     letter-spacing: 0.02em;
     color: #444444;
@@ -134,7 +135,7 @@
     box-sizing: border-box;
     text-align: center;
     padding: clamp(24px, 4vh, 40px) 1.5rem clamp(32px, 5vh, 56px);
-    font-size: clamp(0.74rem, 1.5vw, 0.88rem);
+    font-size: clamp(0.865rem, 1.6vw, 1.005rem);
     color: #444444;
   }
 
@@ -144,14 +145,74 @@
   }
 
   .site-footer a:hover{
+    color: #999999;
+    text-decoration: none;
+  }
+
+  .cookie-banner{
+    position: fixed;
+    left: clamp(12px, 3vw, 22px);
+    bottom: clamp(12px, 3vh, 22px);
+    z-index: 9999;
+    max-width: 240px;
+    box-sizing: border-box;
+    padding: 0.75em 0.9em;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5em;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid #e6e6e6;
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(0.64rem, 1.1vw, 0.72rem);
+    line-height: 1.4;
+    color: #444444;
+    text-align: left;
+  }
+
+  .cookie-banner.is-hidden{
+    display: none;
+  }
+
+  .cookie-banner .cookie-text a{
+    color: inherit;
     text-decoration: underline;
+  }
+
+  .cookie-banner .cookie-accept{
+    color: #1a1a1a;
+    text-decoration: underline;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .cookie-banner .cookie-accept:hover{
+    text-decoration: none;
+  }
+
+  @media (max-width: 700px){
+    .cookie-banner{
+      left: 50%;
+      bottom: clamp(14px, 3vh, 24px);
+      transform: translateX(-50%);
+      max-width: min(88vw, 380px);
+      width: max-content;
+      align-items: center;
+      text-align: center;
+      padding: 1em 1.3em;
+      font-size: clamp(0.8rem, 3.6vw, 0.94rem);
+      gap: 0.65em;
+    }
   }
 </style>
 </head>
 <body>
 
 <div class="top-nav">
-  <a href="index.html">Back</a>
+  <a href="index.html">Home</a>
 </div>
 
 <div id="gallery">
@@ -196,6 +257,31 @@
   buildGrid();
 </script>
 
+
+<div id="cookieBanner" class="cookie-banner">
+  <span class="cookie-text">This site uses cookies to improve your experience. <a href="privacy.html">Privacy Policy</a></span>
+  <a href="#" id="cookieAccept" class="cookie-accept">Accept</a>
+</div>
+
+<script>
+  (function(){
+    var KEY = "cookieConsent";
+    var banner = document.getElementById("cookieBanner");
+    if(!banner) return;
+    try{
+      if(localStorage.getItem(KEY) === "accepted"){
+        banner.classList.add("is-hidden");
+        return;
+      }
+    }catch(e){}
+    var acceptBtn = document.getElementById("cookieAccept");
+    acceptBtn.addEventListener("click", function(e){
+      e.preventDefault();
+      banner.classList.add("is-hidden");
+      try{ localStorage.setItem(KEY, "accepted"); }catch(e){}
+    });
+  })();
+</script>
 <script data-goatcounter="https://coderch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
