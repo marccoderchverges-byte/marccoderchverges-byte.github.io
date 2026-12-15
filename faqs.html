@@ -6,265 +6,263 @@
 <title>FAQS — Marc Coderch</title>
 
 <style>
-  :root{
-    color-scheme: light;
-  }
-  html, body{
-    margin: 0;
-    padding: 0;
-    background: #ffffff;
-  }
-  body{
-    min-height: 100vh;
-    font-family: "Times New Roman", Times, Georgia, serif;
-    font-weight: 400;
-    color: #1a1a1a;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
+:root{
+color-scheme: light;
+}
+html, body{
+margin: 0;
+padding: 0;
+background: #ffffff;
+}
+body{
+min-height: 100vh;
+font-family: "Times New Roman", Times, Georgia, serif;
+font-weight: 400;
+color: #1a1a1a;
+display: flex;
+flex-direction: column;
+align-items: center;
+}
 
-  .top-nav{
-    width: 100%;
-    box-sizing: border-box;
-    padding: clamp(20px, 4vh, 40px) 1.5rem 0;
-    text-align: center;
-    font-size: clamp(0.865rem, 1.6vw, 1.005rem);
-    color: #444444;
-  }
+.top-nav{
+width: 100%;
+box-sizing: border-box;
+padding: clamp(20px, 4vh, 40px) 1.5rem 0;
+text-align: center;
+font-size: clamp(0.865rem, 1.6vw, 1.005rem);
+color: #444444;
+}
 
-  .top-nav a{
-    color: inherit;
-    text-decoration: none;
-  }
+.top-nav a{
+color: inherit;
+text-decoration: none;
+}
 
-  .top-nav a:hover{
-    color: #999999;
-    text-decoration: none;
-  }
+.top-nav a:hover{
+color: #999999;
+text-decoration: none;
+}
 
-  main{
-    width: 100%;
-    max-width: 720px;
-    box-sizing: border-box;
-    padding: clamp(48px, 8vh, 96px) 1.5rem clamp(64px, 10vh, 120px);
-    text-align: center;
-  }
+main{
+width: 100%;
+max-width: 720px;
+box-sizing: border-box;
+padding: clamp(48px, 8vh, 96px) 1.5rem clamp(64px, 10vh, 120px);
+text-align: center;
+}
 
-  .section-title{
-    margin: 0 0 clamp(24px, 4vh, 40px);
-    font-weight: 400;
-    font-size: clamp(0.865rem, 1.6vw, 1.005rem);
-    color: #444444;
-  }
+.section-title{
+margin: 0 0 clamp(24px, 4vh, 40px);
+font-weight: 400;
+font-size: clamp(0.865rem, 1.6vw, 1.005rem);
+color: #444444;
+}
 
-  .faq{
-    text-align: left;
-    border-top: 1px solid #e6e6e6;
-  }
+.faq{
+text-align: left;
+border-top: 1px solid #e6e6e6;
+}
 
-  .faq details{
-    border-bottom: 1px solid #e6e6e6;
-  }
+.faq details{
+border-bottom: 1px solid #e6e6e6;
+}
 
-  .faq summary{
-    cursor: pointer;
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1.5em;
-    padding: 0.7em 0;
-    font-size: clamp(0.925rem, 1.7vw, 1.045rem);
-  }
+.faq summary{
+cursor: pointer;
+list-style: none;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 1.5em;
+padding: 0.7em 0;
+font-size: clamp(0.925rem, 1.7vw, 1.045rem);
+}
 
-  .faq summary::-webkit-details-marker{
-    display: none;
-  }
+.faq summary::-webkit-details-marker{
+display: none;
+}
 
-  .faq summary::after{
-    content: "+";
-    color: #444444;
-    padding-left: 1em;
-  }
+.faq summary::after{
+content: "+";
+color: #444444;
+padding-left: 1em;
+}
 
-  .faq details[open] summary::after{
-    content: "–";
-  }
+.faq details[open] summary::after{
+content: "–";
+}
 
-  .faq p{
-    margin: 0 0 1em;
-    font-size: clamp(0.885rem, 1.6vw, 0.985rem);
-    color: #444444;
-    line-height: 1.6;
-  }
+.faq p{
+margin: 0 0 1em;
+font-size: clamp(0.885rem, 1.6vw, 0.985rem);
+color: #444444;
+line-height: 1.6;
+}
 
-  .site-footer{
-    width: 100%;
-    margin-top: auto;
-    box-sizing: border-box;
-    text-align: center;
-    padding: clamp(24px, 4vh, 40px) 1.5rem clamp(32px, 5vh, 56px);
-    font-size: clamp(0.865rem, 1.6vw, 1.005rem);
-    color: #444444;
-  }
+.site-footer{
+width: 100%;
+margin-top: auto;
+box-sizing: border-box;
+text-align: center;
+padding: clamp(24px, 4vh, 40px) 1.5rem clamp(32px, 5vh, 56px);
+font-size: clamp(0.865rem, 1.6vw, 1.005rem);
+color: #444444;
+}
 
-  .site-footer a{
-    color: inherit;
-    text-decoration: none;
-  }
+.site-footer a{
+color: inherit;
+text-decoration: none;
+}
 
-  .site-footer a:hover{
-    color: #999999;
-    text-decoration: none;
-  }
+.site-footer a:hover{
+color: #999999;
+text-decoration: none;
+}
 
+.cookie-banner{
+position: fixed;
+left: clamp(12px, 3vw, 22px);
+bottom: clamp(12px, 3vh, 22px);
+z-index: 9999;
+max-width: 240px;
+box-sizing: border-box;
+padding: 0.75em 0.9em;
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+gap: 0.5em;
+background: rgba(255, 255, 255, 0.88);
+backdrop-filter: blur(6px);
+-webkit-backdrop-filter: blur(6px);
+border: 1px solid #e6e6e6;
+font-family: "Times New Roman", Times, Georgia, serif;
+font-weight: 400;
+font-size: clamp(0.64rem, 1.1vw, 0.72rem);
+line-height: 1.4;
+color: #444444;
+text-align: left;
+}
 
-  .cookie-banner{
-    position: fixed;
-    left: clamp(12px, 3vw, 22px);
-    bottom: clamp(12px, 3vh, 22px);
-    z-index: 9999;
-    max-width: 240px;
-    box-sizing: border-box;
-    padding: 0.75em 0.9em;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5em;
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    border: 1px solid #e6e6e6;
-    font-family: "Times New Roman", Times, Georgia, serif;
-    font-weight: 400;
-    font-size: clamp(0.64rem, 1.1vw, 0.72rem);
-    line-height: 1.4;
-    color: #444444;
-    text-align: left;
-  }
+.cookie-banner.is-hidden{
+display: none;
+}
 
-  .cookie-banner.is-hidden{
-    display: none;
-  }
+.cookie-banner .cookie-text a{
+color: inherit;
+text-decoration: underline;
+}
 
-  .cookie-banner .cookie-text a{
-    color: inherit;
-    text-decoration: underline;
-  }
+.cookie-banner .cookie-accept{
+color: #1a1a1a;
+text-decoration: underline;
+white-space: nowrap;
+cursor: pointer;
+}
 
-  .cookie-banner .cookie-accept{
-    color: #1a1a1a;
-    text-decoration: underline;
-    white-space: nowrap;
-    cursor: pointer;
-  }
+.cookie-banner .cookie-accept:hover{
+text-decoration: none;
+}
 
-  .cookie-banner .cookie-accept:hover{
-    text-decoration: none;
-  }
-
-  @media (max-width: 700px){
-    .cookie-banner{
-      left: 50%;
-      bottom: clamp(14px, 3vh, 24px);
-      transform: translateX(-50%);
-      max-width: min(88vw, 380px);
-      width: max-content;
-      align-items: center;
-      text-align: center;
-      padding: 1em 1.3em;
-      font-size: clamp(0.8rem, 3.6vw, 0.94rem);
-      gap: 0.65em;
-    }
-  }
+@media (max-width: 700px){
+.cookie-banner{
+left: 50%;
+bottom: clamp(14px, 3vh, 24px);
+transform: translateX(-50%);
+max-width: min(88vw, 380px);
+width: max-content;
+align-items: center;
+text-align: center;
+padding: 1em 1.3em;
+font-size: clamp(0.8rem, 3.6vw, 0.94rem);
+gap: 0.65em;
+}
+}
 </style>
 </head>
 <body>
 
 <div class="top-nav">
-  <a href="index.html">Home</a>
+<a href="index.html">Home</a>
 </div>
 
 <main>
-  <div class="section-title">FAQS</div>
+<div class="section-title">FAQS</div>
 
-  <div class="faq">
-    <details>
-      <summary>How does it work?</summary>
-      <p>We&rsquo;ve designed and patented a solution that makes stones touch sensitive and, thus, are able to turn on lights wirelessly.</p>
-    </details>
-    <details>
-      <summary>Does it work with all stones?</summary>
-      <p>As of today, volcanic stones remain the only one which we&rsquo;ve not been able to work with. All other stones have worked perfectly.</p>
-    </details>
-    <details>
-      <summary>Can I send my own stone?</summary>
-      <p>That&rsquo;s an awesome plan. We love to work with your stones. Just send us an email so we can check that it fits.</p>
-    </details>
-    <details>
-      <summary>What type of products do you have?</summary>
-      <p>Depending on the size of the stone the electronics are either inserted inside or in a wooden base. For more complex projects please reach out through email.</p>
-    </details>
-    <details>
-      <summary>Where do you ship from?</summary>
-      <p>This is designed by us in Barcelona. Paella and stones. Rock and Roll.</p>
-    </details>
-    <details>
-      <summary>Installation</summary>
-      <p>To install, simply unplug your lamp, plug it to the Pedra Plug&reg;, and then plug it back again &mdash; next is magic!</p>
-    </details>
-    <details>
-      <summary>Warranty</summary>
-      <p>If it does not work, we'll fix it. This is forever.</p>
-    </details>
-    <details>
-      <summary>Shipping</summary>
-      <p>Insured, tracked shipping worldwide. Dispatched within 3&ndash;5 working days.</p>
-    </details>
-    <details>
-      <summary>Returns</summary>
-      <p>Returns accepted within 14 days if the piece is unused and in its original packaging.</p>
-    </details>
-    <details>
-      <summary>Care</summary>
-      <p>Wipe with a soft, dry cloth. Avoid solvents, water and prolonged direct sunlight.</p>
-    </details>
-    <details>
-      <summary>Authenticity</summary>
-      <p>Each stone is one of a kind &mdash; hand-selected and logged with its own serial number, coordinates and calibration.</p>
-    </details>
-  </div>
+<div class="faq">
+<details>
+<summary>How does it work?</summary>
+<p>We&rsquo;ve designed and patented a solution that makes stones touch sensitive and, thus, are able to turn on lights wirelessly.</p>
+</details>
+<details>
+<summary>Does it work with all stones?</summary>
+<p>As of today, volcanic stones remain the only one which we&rsquo;ve not been able to work with. All other stones have worked perfectly.</p>
+</details>
+<details>
+<summary>Can I send my own stone?</summary>
+<p>That&rsquo;s an awesome plan. We love to work with your stones. Just send us an email so we can check that it fits.</p>
+</details>
+<details>
+<summary>What type of products do you have?</summary>
+<p>Depending on the size of the stone the electronics are either inserted inside or in a wooden base. For more complex projects please reach out through email.</p>
+</details>
+<details>
+<summary>Where do you ship from?</summary>
+<p>This is designed by us in Barcelona. Paella and stones. Rock and Roll.</p>
+</details>
+<details>
+<summary>Installation</summary>
+<p>To install, simply unplug your lamp, plug it to the Pedra Plug&reg;, and then plug it back again &mdash; next is magic!</p>
+</details>
+<details>
+<summary>Warranty</summary>
+<p>If it does not work, we'll fix it. This is forever.</p>
+</details>
+<details>
+<summary>Shipping</summary>
+<p>Insured, tracked shipping to the EU and US only. Dispatched within 3&ndash;5 working days.</p>
+</details>
+<details>
+<summary>Returns</summary>
+<p>Returns accepted within 14 days if the piece is unused and in its original packaging.</p>
+</details>
+<details>
+<summary>Care</summary>
+<p>Wipe with a soft, dry cloth. Avoid solvents, water and prolonged direct sunlight.</p>
+</details>
+<details>
+<summary>Authenticity</summary>
+<p>Each stone is one of a kind &mdash; hand-selected and logged with its own serial number, coordinates and calibration.</p>
+</details>
+</div>
 </main>
 
 <footer class="site-footer">
-  <a href="contact.html">Contact</a>
+<a href="contact.html">Contact</a>
 </footer>
 
-
 <div id="cookieBanner" class="cookie-banner">
-  <span class="cookie-text">This site uses cookies to improve your experience. <a href="privacy.html">Privacy Policy</a></span>
-  <a href="#" id="cookieAccept" class="cookie-accept">Accept</a>
+<span class="cookie-text">This site uses cookies to improve your experience. <a href="privacy.html">Privacy Policy</a></span>
+<a href="#" id="cookieAccept" class="cookie-accept">Accept</a>
 </div>
 
 <script>
-  (function(){
-    var KEY = "cookieConsent";
-    var banner = document.getElementById("cookieBanner");
-    if(!banner) return;
-    try{
-      if(localStorage.getItem(KEY) === "accepted"){
-        banner.classList.add("is-hidden");
-        return;
-      }
-    }catch(e){}
-    var acceptBtn = document.getElementById("cookieAccept");
-    acceptBtn.addEventListener("click", function(e){
-      e.preventDefault();
-      banner.classList.add("is-hidden");
-      try{ localStorage.setItem(KEY, "accepted"); }catch(e){}
-    });
-  })();
+(function(){
+var KEY = "cookieConsent";
+var banner = document.getElementById("cookieBanner");
+if(!banner) return;
+try{
+if(localStorage.getItem(KEY) === "accepted"){
+banner.classList.add("is-hidden");
+return;
+}
+}catch(e){}
+var acceptBtn = document.getElementById("cookieAccept");
+acceptBtn.addEventListener("click", function(e){
+e.preventDefault();
+banner.classList.add("is-hidden");
+try{ localStorage.setItem(KEY, "accepted"); }catch(e){}
+});
+})();
 </script>
 <script data-goatcounter="https://coderch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
