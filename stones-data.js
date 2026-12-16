@@ -155,7 +155,8 @@ weight: "300 g",
 size: "7.0 × 5.5 × 4.0 cm",
 hardness: "6.5 (Mohs)",
 type: "Gneiss",
-price: "€250"
+price: "€250",
+sold: true
 },
 {
 id: "10",
