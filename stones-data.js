@@ -41,7 +41,8 @@ weight: "480 g",
 size: "9.5 × 7.5 × 5.0 cm",
 hardness: "7 (Mohs)",
 type: "Quartzite",
-price: "€250"
+price: "€250",
+sold: true
 },
 {
 id: "03",
