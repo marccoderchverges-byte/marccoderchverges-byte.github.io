@@ -8,7 +8,7 @@
 // Vilassar de Mar find-spot used elsewhere on the site) pending the real
 // per-stone details — update freely once known. "sold" flags follow the
 // "Sold" labels from the Aphe_pedres_ma.pdf reference sheet, plus any
-// sold afterward on his instruction (stone 14, 2026-12-15).
+// sold afterward on his instruction (stones 14, 09, 02, 10).
 
 var STONES = [
 {
@@ -173,7 +173,8 @@ weight: "260 g",
 size: "6.5 × 5.5 × 4.0 cm",
 hardness: "3.5 (Mohs)",
 type: "Slate",
-price: "€250"
+price: "€250",
+sold: true
 },
 {
 id: "11",
